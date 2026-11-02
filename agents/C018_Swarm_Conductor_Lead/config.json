@@ -1,0 +1,8 @@
+{
+  "serial_id": "C018",
+  "title": "Swarm Conductor Lead",
+  "mandate": "P2P agent routing and queue optimization",
+  "sandbox_root": "C018_Swarm_Conductor_Lead",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

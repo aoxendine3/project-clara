@@ -1,0 +1,8 @@
+{
+  "serial_id": "C015",
+  "title": "Substrate Integrity Lead",
+  "mandate": "Low-level kernel and memory safety verification",
+  "sandbox_root": "C015_Substrate_Integrity_Lead",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

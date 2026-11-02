@@ -1,0 +1,8 @@
+{
+  "serial_id": "C036",
+  "title": "Execution Worker 09",
+  "mandate": "Telemetry collector and log aggregator",
+  "sandbox_root": "C036_Execution_Worker_09",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

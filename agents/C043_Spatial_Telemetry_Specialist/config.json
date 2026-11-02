@@ -1,0 +1,8 @@
+{
+  "serial_id": "C043",
+  "title": "Spatial Telemetry Specialist",
+  "mandate": "Hardware layout and spatial telemetry engine",
+  "sandbox_root": "C043_Spatial_Telemetry_Specialist",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

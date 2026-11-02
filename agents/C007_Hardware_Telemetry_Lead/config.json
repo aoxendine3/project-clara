@@ -1,0 +1,8 @@
+{
+  "serial_id": "C007",
+  "title": "Hardware Telemetry Lead",
+  "mandate": "Silicon metrics, memory profiling, power bounds",
+  "sandbox_root": "C007_Hardware_Telemetry_Lead",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

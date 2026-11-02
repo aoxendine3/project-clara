@@ -1,0 +1,8 @@
+{
+  "serial_id": "C025",
+  "title": "Working Memory Custodian",
+  "mandate": "Token compression and short-term cache manager",
+  "sandbox_root": "C025_Working_Memory_Custodian",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

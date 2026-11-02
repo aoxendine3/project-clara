@@ -1,0 +1,8 @@
+{
+  "serial_id": "C037",
+  "title": "Execution Worker 10",
+  "mandate": "Cleanroom sandbox test supervisor",
+  "sandbox_root": "C037_Execution_Worker_10",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

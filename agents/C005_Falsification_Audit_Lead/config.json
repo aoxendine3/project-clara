@@ -1,0 +1,8 @@
+{
+  "serial_id": "C005",
+  "title": "Falsification Audit Lead",
+  "mandate": "Blackbox review, error detection, code auditing",
+  "sandbox_root": "C005_Falsification_Audit_Lead",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

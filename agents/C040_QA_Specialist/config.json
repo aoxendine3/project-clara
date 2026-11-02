@@ -1,0 +1,8 @@
+{
+  "serial_id": "C040",
+  "title": "QA Specialist",
+  "mandate": "End-to-end regression and release sign-off",
+  "sandbox_root": "C040_QA_Specialist",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

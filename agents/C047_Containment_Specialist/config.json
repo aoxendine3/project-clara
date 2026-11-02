@@ -1,0 +1,8 @@
+{
+  "serial_id": "C047",
+  "title": "Containment Specialist",
+  "mandate": "Seccomp, Landlock, and runtime sandbox guard",
+  "sandbox_root": "C047_Containment_Specialist",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

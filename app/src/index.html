@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Clara — Enterprise Agent Studio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --sidebar: #161822;
+      --card: #1f2233;
+      --border: #2a2e45;
+      --accent: #3b82f6;
+      --text: #e2e8f0;
+      --muted: #8492a6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
+    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+    
+    /* Side Tab Navigation */
+    #nav-strip { width: 56px; background: #0b0c10; display: flex; flex-direction: column; align-items: center; padding: 12px 0; border-right: 1px solid var(--border); }
+    .nav-btn { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; cursor: pointer; color: var(--muted); transition: 0.2s; }
+    .nav-btn:hover, .nav-btn.active { background: var(--card); color: var(--accent); }
+    
+    /* Pop-out Sidebar */
+    #sidebar { width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .sidebar-header { padding: 16px; font-size: 13px; font-weight: bold; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .file-tree { flex: 1; overflow-y: auto; padding: 8px; font-size: 13px; }
+    .tree-item { padding: 6px 12px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .tree-item:hover { background: var(--card); }
+    
+    /* Main Chat Interface */
+    #main-content { flex: 1; display: flex; flex-direction: column; }
+    #topbar { height: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--sidebar); }
+    .status-badge { background: rgba(59, 130, 246, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    
+    #chat-history { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .message { max-width: 80%; padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
+    .message.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .message.agent { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
+    
+    #input-box-container { padding: 16px; background: var(--sidebar); border-top: 1px solid var(--border); }
+    #chat-input { width: 100%; padding: 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; outline: none; }
+    #chat-input:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Tabs -->
+  <div id="nav-strip">
+    <div class="nav-btn active" title="Agent Chat">💬</div>
+    <div class="nav-btn" title="File Explorer">📁</div>
+    <div class="nav-btn" title="Agent Roster">🤖</div>
+    <div class="nav-btn" title="Preferences">⚙️</div>
+  </div>
+
+  <!-- Pop-out Explorer -->
+  <div id="sidebar">
+    <div class="sidebar-header">Project Clara Explorer</div>
+    <div class="file-tree">
+      <div class="tree-item">📁 agents/ (C001 - C048)</div>
+      <div class="tree-item">📁 core/ (Governance, Memory)</div>
+      <div class="tree-item">📁 docs/ (Specs & Standards)</div>
+      <div class="tree-item">📁 tests/ (Verification Gauntlets)</div>
+      <div class="tree-item">📄 README.md (Root Contract)</div>
+      <div class="tree-item">📄 ROOT.md (Architecture)</div>
+      <div class="tree-item">📄 AGENTS.md (Governance)</div>
+    </div>
+  </div>
+
+  <!-- Main Workstation -->
+  <div id="main-content">
+    <div id="topbar">
+      <div style="font-weight: 600; font-size: 14px;">Project Clara — Enterprise Agent Studio</div>
+      <div class="status-badge">48 Agents Online // Hardware Confined</div>
+    </div>
+
+    <div id="chat-history">
+      <div class="message agent">
+        <strong>[C001 Governance Lead]:</strong> Project Clara enterprise environment loaded. All 48 serialized agent sandboxes initialized. Operating under strict sign-at-the-door entry contracts and decoupled verification gates. Ready for instruction.
+      </div>
+    </div>
+
+    <div id="input-box-container">
+      <input type="text" id="chat-input" placeholder="Type an instruction for Project Clara..." />
+    </div>
+  </div>
+
+</body>
+</html>

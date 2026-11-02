@@ -1,0 +1,39 @@
+# macOS filesystem attributes
+._*
+.DS_Store
+
+# Compiled test binaries and executables
+*_bin
+*.o
+*.a
+*.dylib
+*.so
+core/verify_core_memory_bin
+core/test_fault_injection_bin
+agents/C004_Master_Mechanic_Lead/workspace/baseline_rigtorp
+agents/C004_Master_Mechanic_Lead/workspace/interleaved_statistical_bench_bin
+
+# Zig build cache and transient outputs
+.zig-cache/
+zig-out/
+
+# Environment and Secret Protection (Strict Fail-Closed)
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.cert
+*.crt
+id_rsa
+id_ed25519
+*secret*
+*token*
+*.p12
+
+# Model weights and large binary stores (>50MB)
+*.bin
+*.pt
+*.safetensors
+*.onnx
+*.gguf

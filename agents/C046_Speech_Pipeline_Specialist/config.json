@@ -1,0 +1,8 @@
+{
+  "serial_id": "C046",
+  "title": "Speech Pipeline Specialist",
+  "mandate": "Neural TTS audio synthesis and DAC stream lock",
+  "sandbox_root": "C046_Speech_Pipeline_Specialist",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

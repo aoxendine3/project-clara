@@ -1,0 +1,8 @@
+{
+  "serial_id": "C030",
+  "title": "Execution Worker 03",
+  "mandate": "Dependency auditing and vulnerability scanning",
+  "sandbox_root": "C030_Execution_Worker_03",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C039",
+  "title": "Security Audit Specialist",
+  "mandate": "Static/dynamic code analysis and secret audits",
+  "sandbox_root": "C039_Security_Audit_Specialist",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

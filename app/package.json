@@ -1,0 +1,10 @@
+{
+  "name": "project-clara-studio",
+  "version": "1.0.0",
+  "description": "Project Clara Enterprise Multi-Agent Desktop Studio",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "open src/index.html",
+    "build": "echo 'Packaging DMG...' && hdiutil create -volname 'Project_Clara' -srcfolder . -ov -format UDZO dist/Project_Clara.dmg"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C033",
+  "title": "Execution Worker 06",
+  "mandate": "Schema validation and database migration worker",
+  "sandbox_root": "C033_Execution_Worker_06",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C035",
+  "title": "Execution Worker 08",
+  "mandate": "Build artifact packager and minifier",
+  "sandbox_root": "C035_Execution_Worker_08",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

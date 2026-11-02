@@ -1,0 +1,8 @@
+{
+  "serial_id": "C026",
+  "title": "Semantic Memory Custodian",
+  "mandate": "Vector indexing and similarity search manager",
+  "sandbox_root": "C026_Semantic_Memory_Custodian",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

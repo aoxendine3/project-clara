@@ -1,0 +1,8 @@
+{
+  "serial_id": "C028",
+  "title": "Execution Worker 01",
+  "mandate": "Parallel task compilation and linting",
+  "sandbox_root": "C028_Execution_Worker_01",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}
