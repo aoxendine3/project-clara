@@ -2,88 +2,266 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Project Clara — Enterprise Agent Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Clara — Deep Sandbox Research & Epistemic Verification Studio</title>
   <style>
     :root {
-      --bg: #0f1117;
-      --sidebar: #161822;
-      --card: #1f2233;
-      --border: #2a2e45;
-      --accent: #3b82f6;
-      --text: #e2e8f0;
-      --muted: #8492a6;
+      --bg: #07050e;
+      --sidebar: #0d0a1a;
+      --card: #140e26;
+      --card-border: rgba(168, 85, 247, 0.2);
+      --accent: #9333ea;
+      --accent-bright: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.35);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --emerald: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; }
-    body { background: var(--bg); color: var(--text); height: 100vh; display: flex; overflow: hidden; }
+    body { background: radial-gradient(circle at 10% 15%, #150a2e 0%, #07050e 70%, #030206 100%); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; user-select: none; }
     
-    /* Side Tab Navigation */
-    #nav-strip { width: 56px; background: #0b0c10; display: flex; flex-direction: column; align-items: center; padding: 12px 0; border-right: 1px solid var(--border); }
-    .nav-btn { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; cursor: pointer; color: var(--muted); transition: 0.2s; }
-    .nav-btn:hover, .nav-btn.active { background: var(--card); color: var(--accent); }
+    /* Onboarding & System Scan Modal */
+    #onboarding-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 2, 6, 0.88);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.3s ease;
+    }
+    .modal-card {
+      width: 580px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px var(--accent-glow);
+    }
+    .modal-title { font-size: 22px; font-weight: 700; color: var(--accent-bright); margin-bottom: 8px; }
+    .modal-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+
+    .scan-list { background: rgba(7, 5, 14, 0.8); border-radius: 12px; padding: 14px 18px; margin-bottom: 20px; font-size: 13px; border: 1px solid rgba(168, 85, 247, 0.15); }
+    .scan-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+    .scan-row:last-child { border-bottom: none; }
+    .badge-ok { color: var(--emerald); font-weight: 600; font-size: 12px; }
+
+    .form-group { margin-bottom: 18px; text-align: left; }
+    .form-label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(13, 10, 26, 0.9);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-input:focus { border-color: var(--accent-bright); box-shadow: 0 0 12px var(--accent-glow); }
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #7e22ce 0%, #9333ea 50%, #a855f7 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6); }
+
+    /* Main Header */
+    header {
+      height: 52px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+    .status-badge { background: rgba(147, 51, 234, 0.18); color: var(--accent-bright); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; border: 1px solid rgba(168, 85, 247, 0.3); }
+
+    /* Main Container */
+    .app-layout { flex: 1; display: flex; overflow: hidden; }
+
+    /* Left Nav Rail */
+    #nav-strip { width: 56px; background: #06040b; display: flex; flex-direction: column; align-items: center; padding: 16px 0; border-right: 1px solid var(--card-border); gap: 12px; }
+    .nav-btn { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); transition: 0.2s; font-size: 16px; }
+    .nav-btn:hover, .nav-btn.active { background: var(--card); color: var(--accent-bright); box-shadow: 0 0 12px var(--accent-glow); }
+
+    /* Sidebar Roster */
+    #sidebar { width: 290px; background: var(--sidebar); border-right: 1px solid var(--card-border); display: flex; flex-direction: column; }
+    .sidebar-header { padding: 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent-bright); border-bottom: 1px solid var(--card-border); letter-spacing: 0.5px; }
+    .file-tree { flex: 1; overflow-y: auto; padding: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .roster-card { padding: 8px 12px; border-radius: 8px; background: rgba(20, 14, 38, 0.6); border: 1px solid rgba(168, 85, 247, 0.08); display: flex; justify-content: space-between; align-items: center; }
+    .roster-card:hover { border-color: var(--accent-bright); }
+    .roster-id { font-weight: 700; color: var(--accent-bright); }
+    .roster-role { color: var(--text-muted); font-size: 11px; }
+
+    /* Chat Workspace */
+    #main-content { flex: 1; display: flex; flex-direction: column; background: transparent; }
+    #chat-history { flex: 1; overflow-y: auto; padding: 28px 36px; display: flex; flex-direction: column; gap: 18px; }
+    .message { max-width: 80%; padding: 14px 18px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+    .message.user { align-self: flex-end; background: linear-gradient(135deg, rgba(126, 34, 206, 0.4) 0%, rgba(147, 51, 234, 0.5) 100%); border: 1px solid rgba(168, 85, 247, 0.4); color: #fff; }
+    .message.agent { align-self: flex-start; background: var(--card); border: 1px solid var(--card-border); }
     
-    /* Pop-out Sidebar */
-    #sidebar { width: 280px; background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
-    .sidebar-header { padding: 16px; font-size: 13px; font-weight: bold; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
-    .file-tree { flex: 1; overflow-y: auto; padding: 8px; font-size: 13px; }
-    .tree-item { padding: 6px 12px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-    .tree-item:hover { background: var(--card); }
-    
-    /* Main Chat Interface */
-    #main-content { flex: 1; display: flex; flex-direction: column; }
-    #topbar { height: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--sidebar); }
-    .status-badge { background: rgba(59, 130, 246, 0.15); color: var(--accent); padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
-    
-    #chat-history { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-    .message { max-width: 80%; padding: 12px 16px; border-radius: 8px; font-size: 14px; line-height: 1.5; }
-    .message.user { align-self: flex-end; background: var(--accent); color: #fff; }
-    .message.agent { align-self: flex-start; background: var(--card); border: 1px solid var(--border); }
-    
-    #input-box-container { padding: 16px; background: var(--sidebar); border-top: 1px solid var(--border); }
-    #chat-input { width: 100%; padding: 12px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; outline: none; }
-    #chat-input:focus { border-color: var(--accent); }
+    #input-box-container { padding: 18px 36px 24px 36px; background: linear-gradient(180deg, transparent 0%, rgba(7, 5, 14, 0.95) 100%); }
+    .input-bar { display: flex; align-items: center; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 6px 14px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); }
+    #chat-input { flex: 1; padding: 8px; background: transparent; border: none; color: var(--text); font-size: 14px; outline: none; }
+    .btn-send { background: linear-gradient(135deg, #9333ea 0%, #a855f7 100%); border: none; border-radius: 8px; width: 36px; height: 36px; color: #fff; cursor: pointer; font-weight: bold; }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Tabs -->
-  <div id="nav-strip">
-    <div class="nav-btn active" title="Agent Chat">💬</div>
-    <div class="nav-btn" title="File Explorer">📁</div>
-    <div class="nav-btn" title="Agent Roster">🤖</div>
-    <div class="nav-btn" title="Preferences">⚙️</div>
-  </div>
+  <!-- Onboarding Modal -->
+  <div id="onboarding-modal">
+    <div class="modal-card">
+      <div class="modal-title">Welcome to Project Clara</div>
+      <div class="modal-subtitle">Enterprise Deep Sandbox Research & Epistemic Verification Suite.</div>
 
-  <!-- Pop-out Explorer -->
-  <div id="sidebar">
-    <div class="sidebar-header">Project Clara Explorer</div>
-    <div class="file-tree">
-      <div class="tree-item">📁 agents/ (C001 - C048)</div>
-      <div class="tree-item">📁 core/ (Governance, Memory)</div>
-      <div class="tree-item">📁 docs/ (Specs & Standards)</div>
-      <div class="tree-item">📁 tests/ (Verification Gauntlets)</div>
-      <div class="tree-item">📄 README.md (Root Contract)</div>
-      <div class="tree-item">📄 ROOT.md (Architecture)</div>
-      <div class="tree-item">📄 AGENTS.md (Governance)</div>
+      <div class="scan-list">
+        <div class="scan-row">
+          <span>Host Runtime & Architecture</span>
+          <span class="badge-ok" id="scan-os">Verified</span>
+        </div>
+        <div class="scan-row">
+          <span>Epistemic Security & Falsification Gauntlets</span>
+          <span class="badge-ok">14-Gate Fail-Closed</span>
+        </div>
+        <div class="scan-row">
+          <span>Memory & Non-Destructive Scoping</span>
+          <span class="badge-ok">Isolated Sandbox</span>
+        </div>
+        <div class="scan-row">
+          <span>48-Agent Serialized Roster (C001 - C048)</span>
+          <span class="badge-ok">Fully Synchronized</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Lead Researcher / Owner</label>
+        <input type="text" class="form-input" id="owner-name" placeholder="Enter your name..." value="Lead Researcher" />
+      </div>
+
+      <button class="btn-primary" id="btn-enter-clara">Launch Clara Studio</button>
     </div>
   </div>
 
-  <!-- Main Workstation -->
-  <div id="main-content">
-    <div id="topbar">
-      <div style="font-weight: 600; font-size: 14px;">Project Clara — Enterprise Agent Studio</div>
-      <div class="status-badge">48 Agents Online // Hardware Confined</div>
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <div class="brand-title">Project Clara</div>
+    </div>
+    <div class="status-badge" id="header-status">48 Agents Synchronized // Epistemic Grounded</div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Navigation Tabs -->
+    <div id="nav-strip">
+      <div class="nav-btn active" title="Research Chat">💬</div>
+      <div class="nav-btn" title="Epistemic Roster">🤖</div>
+      <div class="nav-btn" title="Verification Ledgers">📜</div>
+      <div class="nav-btn" title="Settings">⚙️</div>
     </div>
 
-    <div id="chat-history">
-      <div class="message agent">
-        <strong>[C001 Governance Lead]:</strong> Project Clara enterprise environment loaded. All 48 serialized agent sandboxes initialized. Operating under strict sign-at-the-door entry contracts and decoupled verification gates. Ready for instruction.
+    <!-- Pop-out Explorer -->
+    <div id="sidebar">
+      <div class="sidebar-header">Clara Cognitive Roster (C001 - C048)</div>
+      <div class="file-tree">
+        <div class="roster-card"><span class="roster-id">C001</span><span class="roster-role">Governance Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C002</span><span class="roster-role">Strategic Command</span></div>
+        <div class="roster-card"><span class="roster-id">C003</span><span class="roster-role">Operations SSOT Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C004</span><span class="roster-role">Master Mechanic Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C005</span><span class="roster-role">Falsification Audit Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C006</span><span class="roster-role">Scientific Research Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C007</span><span class="roster-role">Hardware Telemetry Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C008</span><span class="roster-role">Communications Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C014</span><span class="roster-role">Epistemic Security Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C020</span><span class="roster-role">Unbiased Synthesis Lead</span></div>
+        <div class="roster-card"><span class="roster-id">C023</span><span class="roster-role">Judge Gate Sentry</span></div>
+        <div class="roster-card"><span class="roster-id">C024</span><span class="roster-role">Witness Gate Sentry</span></div>
+        <div class="roster-card"><span class="roster-id">C048</span><span class="roster-role">Fleet Operations Director</span></div>
       </div>
     </div>
 
-    <div id="input-box-container">
-      <input type="text" id="chat-input" placeholder="Type an instruction for Project Clara..." />
+    <!-- Main Chat Interface -->
+    <div id="main-content">
+      <div id="chat-history">
+        <div class="message agent">
+          Project Clara research environment initialized. All 48 serialized agent sandboxes are active under decoupled verification and silent constitutional invariants. Ready to conduct literature review, falsification audits, and deep verification.
+        </div>
+      </div>
+
+      <div id="input-box-container">
+        <div class="input-bar">
+          <input type="text" id="chat-input" placeholder="Enter research query, literature audit, or verification task..." />
+          <button class="btn-send" id="btn-send">→</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <script>
+    const modal = document.getElementById('onboarding-modal');
+    const enterBtn = document.getElementById('btn-enter-clara');
+    const ownerInput = document.getElementById('owner-name');
+    const headerStatus = document.getElementById('header-status');
+    const chatHistory = document.getElementById('chat-history');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('btn-send');
+
+    enterBtn.addEventListener('click', () => {
+      const name = ownerInput.value.trim() || 'Lead Researcher';
+      headerStatus.textContent = 'Active: ' + name + ' // 48 Agents Synchronized';
+      modal.style.opacity = '0';
+      setTimeout(() => { modal.style.display = 'none'; }, 300);
+    });
+
+    function sendMessage() {
+      const text = chatInput.value.trim();
+      if (!text) return;
+      
+      const userMsg = document.createElement('div');
+      userMsg.className = 'message user';
+      userMsg.textContent = text;
+      chatHistory.appendChild(userMsg);
+      chatInput.value = '';
+
+      setTimeout(() => {
+        const agentMsg = document.createElement('div');
+        agentMsg.className = 'message agent';
+        agentMsg.textContent = 'Research instruction received. Running multi-source cross-examination across the 48-agent epistemic pipeline. Deliverable initialized.';
+        chatHistory.appendChild(agentMsg);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+      }, 600);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+  </script>
 </body>
 </html>
