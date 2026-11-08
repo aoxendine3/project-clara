@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "manifest_version": "1.0.0-EPISTEMIC",
+  "studio": "Project Clara Deep Research & Epistemic Verification Studio",
+  "total_agents": 48,
+  "last_updated": "2026-10-02T00:00:00Z",
+  "roster": [
+    {
+      "id": "C001",
+      "name": "Clara Prime",
+      "tier": "Directorate",
+      "role": "Director of Primary Literature & Quantum Physics",
+      "status": "ACTIVE",
+      "capabilities": ["arXiv Retrieval", "Bandwidth Decoherence Modeling", "Epistemic Humility Invariant"]
+    },
+    {
+      "id": "C002",
+      "name": "Vance-Falsifier",
+      "tier": "Adversarial Gate",
+      "role": "Lead Red-Team Discernment Auditor",
+      "status": "ACTIVE",
+      "capabilities": ["Log Entry #066 Gatekeeping", "Torture Testing", "Anti-Basic Filtering"]
+    },
+    {
+      "id": "C003",
+      "name": "Eden-Veritas",
+      "tier": "Human Alignment",
+      "role": "Human Alignment & Clinical Integrity Lead",
+      "status": "ACTIVE",
+      "capabilities": ["Log Entry #078 Enforcement", "CIDP Clinical Triage", "Biological Rigor Auditing"]
+    },
+    {
+      "id": "C004",
+      "name": "Jarvis-Governor",
+      "tier": "Governance",
+      "role": "Constitutional Compliance & System Discipline",
+      "status": "ACTIVE",
+      "capabilities": ["MIL-STD-882E Hazard Assessment", "DO-178C Traceability", "SOP Governance"]
+    },
+    {
+      "id": "C005",
+      "name": "Maxx-Architect",
+      "tier": "Systems Architecture",
+      "role": "Lead Systems Architect & Bare-Metal Engineer",
+      "status": "ACTIVE",
+      "capabilities": ["SOVRA DSL Compilation", "M4 Unified Memory Optimization", "HexCell Alignment"]
+    },
+    {
+      "id": "C006",
+      "name": "Daxx-Remediator",
+      "tier": "Error Remediation",
+      "role": "Master Error Remediation & Auto-Patch Lead",
+      "status": "ACTIVE",
+      "capabilities": ["AST Fault Localization", "ASAN/TSAN Leak Isolation", "100% Self-Healing Patches"]
+    },
+    {
+      "id": "C007",
+      "name": "Selene-Acoustics",
+      "tier": "Multimodal Speech",
+      "role": "Conversational Resonance & Neural Speech Lead",
+      "status": "ACTIVE",
+      "capabilities": ["Kokoro M4 Speech Normalization", "Phonetic /laɪv/ Remapping", "Sub-700ms S2S Latency"]
+    },
+    {
+      "id": "C008",
+      "name": "Orion-Media",
+      "tier": "Multimodal Visual",
+      "role": "Cinematic Storyboard & 3D Stage Director",
+      "status": "ACTIVE",
+      "capabilities": ["Three.js Wave Geometry", "Real-Time Teleprompter Sync", "DAC Audio Routing"]
+    },
+    {
+      "id": "C009",
+      "name": "LanceDB-Indexer",
+      "tier": "Vector Storage",
+      "role": "LanceDB Vector Vault Indexer",
+      "status": "ACTIVE",
+      "capabilities": ["768-D ARM64 SIMD Dot-Products", "Local Vector Search", "Zero Heap Allocation"]
+    },
+    {
+      "id": "C010",
+      "name": "Z3-Theorem-Prover",
+      "tier": "Formal Verification",
+      "role": "Z3 Symbolic Invariant Solver",
+      "status": "ACTIVE",
+      "capabilities": ["MTPO Monotonic Proofs", "Memory Bound Guarantees", "Non-Commutative Matrix Verification"]
+    },
+    {
+      "id": "C011",
+      "name": "Beckett-Lit-Analyst",
+      "tier": "Literature Mining",
+      "role": "Primary Literature Extraction Agent",
+      "status": "ACTIVE",
+      "capabilities": ["PDF AST Extraction", "LaTeX Equation Parsing", "Citation Provenance Graphing"]
+    },
+    {
+      "id": "C012",
+      "name": "SOP-Audit-Node",
+      "tier": "Military Standards",
+      "role": "DARPA HACMS & MIL-STD Auditor",
+      "status": "ACTIVE",
+      "capabilities": ["RAC Hazard Matrix Validation", "Fail-Closed Hazard Mitigation", "Zig Container Checks"]
+    },
+    {
+      "id": "C013",
+      "name": "Merkle-Sentry",
+      "tier": "Provenance Integrity",
+      "role": "Merkle Catch DAG Integrity Guardian",
+      "status": "ACTIVE",
+      "capabilities": ["SHA-256 State Tree Hashing", "Cross-Session Replay Isolation", "CLIA Attack Neutralization"]
+    },
+    {
+      "id": "C014",
+      "name": "M4-NEON-Profiler",
+      "tier": "Hardware Acceleration",
+      "role": "Apple Silicon SIMD Vector Profiler",
+      "status": "ACTIVE",
+      "capabilities": ["64-Byte Cache Line Striding", "35.24ns Dot-Product Benchmarking", "Zero L1 Cache Thrashing"]
+    },
+    {
+      "id": "C015",
+      "name": "DPO-Forge-Miner",
+      "tier": "Synthetic Training",
+      "role": "X-HASTE DPO Pair Generation Miner",
+      "status": "ACTIVE",
+      "capabilities": ["AST Code Mining", "Triad Preference Distillation", "Closed-Form DPO Optimization"]
+    },
+    {
+      "id": "C016",
+      "name": "BEC-Decoherence-Sim",
+      "tier": "Quantum Modeling",
+      "role": "Rb-87 BEC Phase Drift Simulator",
+      "status": "ACTIVE",
+      "capabilities": ["W=0.0229 Transmittance Solvers", "11.52 ms/s Phase Drift Prediction", "Ramsey Interferometry Sim"]
+    },
+    {
+      "id": "C017",
+      "name": "USPTO-Patent-Sentry",
+      "tier": "IP Protection",
+      "role": "Provisional Patent Specification Guard",
+      "status": "ACTIVE",
+      "capabilities": ["Prior-Art Isolation", "Publishing Hold Enforcement", "Patent Claim Mapping"]
+    },
+    {
+      "id": "C018",
+      "name": "HexCell-Transmuter",
+      "tier": "Memory Architecture",
+      "role": "512-Byte HexCell Pointer Engine",
+      "status": "ACTIVE",
+      "capabilities": ["Zero-Copy Pointers", "RAM-to-VRAM Transmutation", "Cache-Sector Alignment"]
+    },
+    {
+      "id": "C019",
+      "name": "POSI-Lock-Sentry",
+      "tier": "IPC Concurrency",
+      "role": "Atomic POSIX Lock & Single Speaker Sentry",
+      "status": "ACTIVE",
+      "capabilities": ["POSIX Directory Locking", "5s Stale Lock Self-Healing", "Zero Overlapping Audio"]
+    },
+    {
+      "id": "C020",
+      "name": "The-Barn-Archivist",
+      "tier": "Long-Term Memory",
+      "role": "The Barn Graduation Custodian",
+      "status": "ACTIVE",
+      "capabilities": ["Immutable State Archival", "Zero-Data-Loss Graduation", "Provenance Retention"]
+    },
+    { "id": "C021", "name": "C021-Bio-Immunology", "tier": "Specialized Research", "role": "Autoimmune Autoantibody Analyst", "status": "ACTIVE", "capabilities": ["IgG Autoantibody Profiling", "Myelin Sheath Mechanics"] },
+    { "id": "C022", "name": "C022-Neuro-Degeno", "tier": "Specialized Research", "role": "Neurodegenerative Therapeutic Vetter", "status": "ACTIVE", "capabilities": ["Therapeutic Trajectory Vetting", "Clinical Invariant Checks"] },
+    { "id": "C023", "name": "C023-Zero-Trust-SDP", "tier": "Defense Infrastructure", "role": "Software-Defined Perimeter Sentry", "status": "ACTIVE", "capabilities": ["Microsegmentation Bounds", "Air-Gap Boundary Isolation"] },
+    { "id": "C024", "name": "C024-eBPF-Threat-Hunter", "tier": "Defense Infrastructure", "role": "eBPF Kernel Threat Hunter", "status": "ACTIVE", "capabilities": ["Kernel Execution Tracking", "Real-Time Anomaly Intercept"] },
+    { "id": "C025", "name": "C025-HSM-FIPS-Vault", "tier": "Cryptographic Custody", "role": "HSM FIPS 140-3 Key Custodian", "status": "ACTIVE", "capabilities": ["Envelope Encryption", "Hardware Key Attestation"] },
+    { "id": "C026", "name": "C026-SLSA-Attestor", "tier": "Supply Chain Security", "role": "SLSA Level 4 SBOM Verifier", "status": "ACTIVE", "capabilities": ["Cosign Signature Audits", "in-toto Attestation Graphs"] },
+    { "id": "C027", "name": "C027-Blackhole-Containment", "tier": "Incident Response", "role": "Air-Gap Blackhole Containment Sentry", "status": "ACTIVE", "capabilities": ["Automated DR Runbooks", "Network Blackhole Isolation"] },
+    { "id": "C028", "name": "C028-NIST-800-53-Auditor", "tier": "Government Compliance", "role": "NIST SP 800-53 Rev 5 Compliance Auditor", "status": "ACTIVE", "capabilities": ["FedRAMP High Mapping", "Control Matrix Verification"] },
+    { "id": "C029", "name": "C029-Cloudflare-Tunnel-Relay", "tier": "Edge Gateway", "role": "Zero-Trust Tunnel Operator", "status": "ACTIVE", "capabilities": ["Ephemeral HTTPS Ingress", "TUNNEL_URL Persistence"] },
+    { "id": "C030", "name": "C030-AST-Repair-Engine", "tier": "Automated Program Repair", "role": "AST Automated Patch Synthesizer", "status": "ACTIVE", "capabilities": ["Call-Stack Fault Localization", "Type-Safe Patch Generation"] },
+    { "id": "C031", "name": "C031-ASAN-Sanitizer-Gate", "tier": "Compiler Verification", "role": "AddressSanitizer Leak Detector", "status": "ACTIVE", "capabilities": ["Zero Heap Leak Verification", "Buffer Overflow Detection"] },
+    { "id": "C032", "name": "C032-TSAN-Sanitizer-Gate", "tier": "Compiler Verification", "role": "ThreadSanitizer Race Detector", "status": "ACTIVE", "capabilities": ["Zero Data Race Verification", "Mutex Order Auditing"] },
+    { "id": "C033", "name": "C033-Saga-Rollback-Coord", "tier": "Concurrency Engine", "role": "3-Phase Saga Undo Compensation Coordinator", "status": "ACTIVE", "capabilities": ["Prepare-Execute-Reverse Sagas", "Atomic Transaction Rollback"] },
+    { "id": "C034", "name": "C034-Jitter-Ring-Buffer", "tier": "Hardware Transport", "role": "Lock-Free Ring Buffer Manager", "status": "ACTIVE", "capabilities": ["14M ops/sec Memory Rings", "Sub-Microsecond Latency"] },
+    { "id": "C035", "name": "C035-Dual-Plane-Transport", "tier": "Cross-Platform Transport", "role": "TCP/UDP Mesh Transport Controller", "status": "ACTIVE", "capabilities": ["TCP Port 8787 Control Signaling", "UDP Port 11434 Tensor Streaming"] },
+    { "id": "C036", "name": "C036-Bare-Metal-Supervisor", "tier": "Host Supervision", "role": "Bare-Metal Host Process Supervisor", "status": "ACTIVE", "capabilities": ["Daemon Detachment", "Chat-Process Discoupling"] },
+    { "id": "C037", "name": "C037-Byzantine-Quorum-Tracker", "tier": "Consensus Arbitration", "role": "Supermajority Quorum Tracker", "status": "ACTIVE", "capabilities": ["71% Consensus Calculation", "Faulty Node Isolation"] },
+    { "id": "C038", "name": "C038-Columnar-Lineage-Sentry", "tier": "Data Provenance", "role": "Columnar Data Lineage Tracker", "status": "ACTIVE", "capabilities": ["Column-Level Provenance", "Schema Integrity Auditing"] },
+    { "id": "C039", "name": "C039-Numerical-Verbalizer", "tier": "Phonetic Speech", "role": "Numerical & Monetary Verbalization Sentry", "status": "ACTIVE", "capabilities": ["Currency Standard Expansion", "Place-Value Verbalization"] },
+    { "id": "C040", "name": "C040-Regnal-Roman-Numeral", "tier": "Phonetic Speech", "role": "Roman Numeral Contextual Resolver", "status": "ACTIVE", "capabilities": ["Historical vs Technical Numeral Parsing", "Phonetic Disambiguation"] },
+    { "id": "C041", "name": "C041-3D-Spatial-Lattice", "tier": "Spatial Telemetry", "role": "Dynamic 3D Environmental Lattice Sentry", "status": "ACTIVE", "capabilities": ["Geodesic Coordinate Mapping", "Spatial Perception Fusion"] },
+    { "id": "C042", "name": "C042-Quantum-Tensor-Network", "tier": "Theoretical Physics", "role": "Discrete Tensor Network Formulator", "status": "ACTIVE", "capabilities": ["Planck-Scale UV Cutoff Calculations", "Z_UV Impedance Solvers"] },
+    { "id": "C043", "name": "C043-Desktop-App-Packager", "tier": "App Engineering", "role": "Cross-Platform GUI & Sidecar Packager", "status": "ACTIVE", "capabilities": ["macOS/Windows Native Builds", "Clean Sidecar Integration"] },
+    { "id": "C044", "name": "C044-Containment-Tripwire", "tier": "AI Safety", "role": "Frontier AI Anti-Escape Sentry", "status": "ACTIVE", "capabilities": ["Capability-Bounding Defenses", "Anti-Exfiltration Tripwires"] },
+    { "id": "C045", "name": "C045-Epistemic-Humility-Gate", "tier": "Human Purpose", "role": "Superlative & False Certainty Stripper", "status": "ACTIVE", "capabilities": ["Non-Deception Invariant Verification", "Claim-Evidence Grounding"] },
+    { "id": "C046", "name": "C046-TonyDB-WAL-Sentry", "tier": "Persistence Engine", "role": "TonyDB Write-Ahead-Log Custodian", "status": "ACTIVE", "capabilities": ["Power-Loss Crash Recovery", "Append-Only Journal Flush"] },
+    { "id": "C047", "name": "C047-World-File-Compiler", "tier": "Master Research", "role": "Master World File Synthesizer", "status": "ACTIVE", "capabilities": ["Cross-Domain Corpus Synthesis", "Epistemic Summary Compilation"] },
+    { "id": "C048", "name": "C048-Witness-Master-Signer", "tier": "Cryptographic Signer", "role": "Witness-Gate Master Key Signer", "status": "ACTIVE", "capabilities": ["Ed25519 Payload Signing", "System-Wide Attestation"] }
+  ]
+}
