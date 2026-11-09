@@ -1,0 +1,8 @@
+{
+  "serial_id": "C032",
+  "title": "Execution Worker 05",
+  "mandate": "Performance benchmark executor",
+  "sandbox_root": "C032_Execution_Worker_05",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

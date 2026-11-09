@@ -1,0 +1,8 @@
+{
+  "serial_id": "C031",
+  "title": "Execution Worker 04",
+  "mandate": "Integration harness test runner",
+  "sandbox_root": "C031_Execution_Worker_04",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

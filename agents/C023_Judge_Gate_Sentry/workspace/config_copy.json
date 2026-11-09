@@ -1,0 +1,8 @@
+{
+  "serial_id": "C023",
+  "title": "Judge Gate Sentry",
+  "mandate": "Non-repudiation and negative testing gatekeeper",
+  "sandbox_root": "C023_Judge_Gate_Sentry",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

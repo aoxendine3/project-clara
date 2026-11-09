@@ -1,0 +1,8 @@
+{
+  "serial_id": "C027",
+  "title": "LongTerm Storage Custodian",
+  "mandate": "Historical ledger and persistent store manager",
+  "sandbox_root": "C027_LongTerm_Storage_Custodian",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C001",
+  "title": "Governance Lead",
+  "mandate": "System arbitration, compliance, and gate logic",
+  "sandbox_root": "C001_Governance_Lead",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

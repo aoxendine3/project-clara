@@ -1,0 +1,8 @@
+{
+  "serial_id": "C022",
+  "title": "Context Counselor",
+  "mandate": "Broad workflow integration and user assistance",
+  "sandbox_root": "C022_Context_Counselor",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C024",
+  "title": "Witness Gate Sentry",
+  "mandate": "Cryptographic receipt and state digest recorder",
+  "sandbox_root": "C024_Witness_Gate_Sentry",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

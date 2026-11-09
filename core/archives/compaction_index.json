@@ -1,0 +1,17 @@
+[
+  {
+    "timestamp": 1794072578404,
+    "archive_file": "ledger_archive_1794072578404.jsonl",
+    "records_archived": 287,
+    "sha256": "4ce944071c2b80780ac2779163218bfa71ded73b50cf244f2f928d5528626db2",
+    "retained_records": 100
+  },
+  {
+    "timestamp": 1794072801088,
+    "archive_file": "ledger_archive_1794072801088.jsonl",
+    "records_archived": 98,
+    "sha256": "7d4a83d809888a39c05fef87087661bc1627cc71171a75ef3af80d5843af6402",
+    "retained_records": 100,
+    "tangible_ledger_count": 50
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "serial_id": "C048",
+  "title": "Fleet Operations Director",
+  "mandate": "Master orchestration across C023-C047 workers",
+  "sandbox_root": "C048_Fleet_Operations_Director",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

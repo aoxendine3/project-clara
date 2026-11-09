@@ -1,0 +1,8 @@
+{
+  "serial_id": "C002",
+  "title": "Strategic Command",
+  "mandate": "High-level architectural and release management",
+  "sandbox_root": "C002_Strategic_Command",
+  "version": "1.0.0",
+  "status": "ENTERPRISE_ACTIVE"
+}

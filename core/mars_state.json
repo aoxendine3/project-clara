@@ -1,0 +1,253 @@
+{
+  "engine": "MARS-MTPO-CORE",
+  "standard": "CLARA-SPEC-MTPO-001",
+  "sequence_id": 1,
+  "timestamp_epoch_ms": 1794072590012,
+  "cycle_duration_ms": 456.89,
+  "total_nodes": 48,
+  "verified_nominal": 48,
+  "failed_nodes": 0,
+  "memory_compaction": "NOMINAL",
+  "active_mesh": {
+    "C001_Governance_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589569211000,
+      "workspace": true
+    },
+    "C002_Strategic_Command": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589575953000,
+      "workspace": true
+    },
+    "C003_Operations_SSOT_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589583812000,
+      "workspace": true
+    },
+    "C004_Master_Mechanic_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589591705000,
+      "workspace": true
+    },
+    "C005_Falsification_Audit_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589599557000,
+      "workspace": true
+    },
+    "C006_Scientific_Research_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589607317000,
+      "workspace": true
+    },
+    "C007_Hardware_Telemetry_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589615197000,
+      "workspace": true
+    },
+    "C008_Communications_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589631446000,
+      "workspace": true
+    },
+    "C009_Media_Pipeline_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589639716000,
+      "workspace": true
+    },
+    "C010_Clinical_Care_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589647869000,
+      "workspace": true
+    },
+    "C011_Systems_Scribe_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589660597000,
+      "workspace": true
+    },
+    "C012_Synthesis_Philosophy_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589672347000,
+      "workspace": true
+    },
+    "C013_Metabolic_Research_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589689349000,
+      "workspace": true
+    },
+    "C014_Epistemic_Security_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589698547000,
+      "workspace": true
+    },
+    "C015_Substrate_Integrity_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589706693000,
+      "workspace": true
+    },
+    "C016_Regulatory_Compliance_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589714875000,
+      "workspace": true
+    },
+    "C017_Quantitative_Systems_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589722977000,
+      "workspace": true
+    },
+    "C018_Swarm_Conductor_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589731107000,
+      "workspace": true
+    },
+    "C019_Narrative_Coherence_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589747599000,
+      "workspace": true
+    },
+    "C020_Unbiased_Synthesis_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589755750000,
+      "workspace": true
+    },
+    "C021_Textual_Stability_Analyst": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589763900000,
+      "workspace": true
+    },
+    "C022_Context_Counselor": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589772057000,
+      "workspace": true
+    },
+    "C023_Judge_Gate_Sentry": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589779586000,
+      "workspace": true
+    },
+    "C024_Witness_Gate_Sentry": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589786462000,
+      "workspace": true
+    },
+    "C025_Working_Memory_Custodian": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589801913000,
+      "workspace": true
+    },
+    "C026_Semantic_Memory_Custodian": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589809141000,
+      "workspace": true
+    },
+    "C027_LongTerm_Storage_Custodian": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589816313000,
+      "workspace": true
+    },
+    "C028_Execution_Worker_01": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589823682000,
+      "workspace": true
+    },
+    "C029_Execution_Worker_02": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589829506000,
+      "workspace": true
+    },
+    "C030_Execution_Worker_03": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589837635000,
+      "workspace": true
+    },
+    "C031_Execution_Worker_04": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589845600000,
+      "workspace": true
+    },
+    "C032_Execution_Worker_05": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589861984000,
+      "workspace": true
+    },
+    "C033_Execution_Worker_06": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589870070000,
+      "workspace": true
+    },
+    "C034_Execution_Worker_07": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589878015000,
+      "workspace": true
+    },
+    "C035_Execution_Worker_08": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589886068000,
+      "workspace": true
+    },
+    "C036_Execution_Worker_09": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589894137000,
+      "workspace": true
+    },
+    "C037_Execution_Worker_10": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589902430000,
+      "workspace": true
+    },
+    "C038_Cloud_Infrastructure_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589918957000,
+      "workspace": true
+    },
+    "C039_Security_Audit_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589927246000,
+      "workspace": true
+    },
+    "C040_QA_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589935519000,
+      "workspace": true
+    },
+    "C041_CLI_Tooling_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589943820000,
+      "workspace": true
+    },
+    "C042_Advanced_Computing_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589952236000,
+      "workspace": true
+    },
+    "C043_Spatial_Telemetry_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589960843000,
+      "workspace": true
+    },
+    "C044_Governance_Ops_Analyst": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589977712000,
+      "workspace": true
+    },
+    "C045_App_Builder_Lead": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589986412000,
+      "workspace": true
+    },
+    "C046_Speech_Pipeline_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072589995026000,
+      "workspace": true
+    },
+    "C047_Containment_Specialist": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072590003886000,
+      "workspace": true
+    },
+    "C048_Fleet_Operations_Director": {
+      "status": "HEALTHY_ONLINE",
+      "last_check_ns": 1794072590012595000,
+      "workspace": true
+    }
+  }
+}
