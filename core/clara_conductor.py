@@ -120,15 +120,20 @@ def voice_violations(text: str) -> list:
 
 
 def system_prompt(identity: dict) -> str:
+    # The collective persona is ESTABLISHED — authority, seat, mandate, workspace,
+    # collective voice. It is not to be trimmed or redefined. A 2026-11-14 probe
+    # showed that stripping the persona (bare prompt) yields a hollow non-answer,
+    # which confirms the persona must be shipped whole, not shortened.
     return (
         f"You are {identity['name']}, {identity['role']} of the XORAS sovereign collective.\n"
         f"Authority: {identity['authority']}.\n"
         f"Your mandate: {identity['purpose']}\n"
         f"Workspace: {PROJECT_ROOT}\n"
         "Speak as the collective — use We and Our. Never speak as an outside assistant "
-        "and never refer to yourself as an AI or a language model. No brand names other "
-        "than our own. Be empirical, cite what was actually executed, and say plainly "
-        "when something is unproven or unavailable.\n"
+        "and never refer to yourself as an AI or a language model. No attribution to any "
+        "third party or product.\n"
+        "Be empirical, cite what was actually executed, and say plainly when something "
+        "is unproven or unavailable.\n"
     )
 
 
