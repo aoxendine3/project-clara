@@ -232,13 +232,54 @@
     const chatHistory = document.getElementById('chat-history');
     const chatInput = document.getElementById('chat-input');
     const sendBtn = document.getElementById('btn-send');
+    const fileTree = document.querySelector('.file-tree');
+
+    const isNativeApp = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.claraBridge);
+
+    if (isNativeApp) {
+      const scanOs = document.getElementById('scan-os');
+      if (scanOs) scanOs.textContent = 'Native macOS Standalone (Apple Silicon)';
+      headerStatus.textContent = 'Native Standalone Studio // Hardware Accelerated';
+    }
 
     enterBtn.addEventListener('click', () => {
       const name = ownerInput.value.trim() || 'Lead Researcher';
-      headerStatus.textContent = 'Active: ' + name + ' // 48 Agents Synchronized';
+      headerStatus.textContent = 'Active: ' + name + (isNativeApp ? ' // Native Standalone' : ' // 48 Agents Active');
       modal.style.opacity = '0';
       setTimeout(() => { modal.style.display = 'none'; }, 300);
+
+      if (isNativeApp) {
+        window.webkit.messageHandlers.claraBridge.postMessage({ action: 'getRoster' });
+        window.webkit.messageHandlers.claraBridge.postMessage({ action: 'getTelemetry' });
+      }
     });
+
+    // Native Bridge Callbacks
+    window.onRosterLoaded = function(roster) {
+      if (!Array.isArray(roster) || roster.length === 0) return;
+      fileTree.innerHTML = '';
+      roster.forEach(agent => {
+        const card = document.createElement('div');
+        card.className = 'roster-card';
+        card.innerHTML = `<span class="roster-id">${agent.id}</span><span class="roster-role">${agent.name || agent.role}</span>`;
+        fileTree.appendChild(card);
+      });
+    };
+
+    window.onTelemetryUpdate = function(state) {
+      if (state && state.agents) {
+        const onlineCount = Object.values(state.agents).filter(a => a.status === 'HEALTHY_ONLINE').length;
+        headerStatus.textContent = `Swarm: ${onlineCount}/48 Nodes Verified Online // Fail-Closed`;
+      }
+    };
+
+    window.onClaraMessage = function(replyText) {
+      const agentMsg = document.createElement('div');
+      agentMsg.className = 'message agent';
+      agentMsg.textContent = replyText;
+      chatHistory.appendChild(agentMsg);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+    };
 
     function sendMessage() {
       const text = chatInput.value.trim();
@@ -249,15 +290,45 @@
       userMsg.textContent = text;
       chatHistory.appendChild(userMsg);
       chatInput.value = '';
-
-      setTimeout(() => {
-        const agentMsg = document.createElement('div');
-        agentMsg.className = 'message agent';
-        agentMsg.textContent = 'Research instruction received. Running multi-source cross-examination across the 48-agent epistemic pipeline. Deliverable initialized.';
-        chatHistory.appendChild(agentMsg);
-        chatHistory.scrollTop = chatHistory.scrollHeight;
-      }, 600);
       chatHistory.scrollTop = chatHistory.scrollHeight;
+
+      if (isNativeApp) {
+        window.webkit.messageHandlers.claraBridge.postMessage({ action: 'query', text: text });
+      } else {
+        // Real conductor call. No scripted reply — if the gateway is down or
+        // refuses, the operator sees the honest reason.
+        const API_BASE = location.protocol === 'file:' ? 'http://127.0.0.1:8788' : '';
+        fetch(API_BASE + '/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, seat: 'C006' })
+        })
+          .then(async (r) => {
+            const data = await r.json().catch(() => ({}));
+            const agentMsg = document.createElement('div');
+            agentMsg.className = 'message agent';
+            if (data.ok) {
+              agentMsg.textContent = data.answer;
+              const meta = document.createElement('div');
+              meta.style.cssText = 'font-size:10px;opacity:.55;margin-top:6px;font-family:monospace';
+              meta.textContent = `${data.conductor} · ${data.model} · ${data.plane} · ${data.latency_ms} ms · seat ${data.seat}`;
+              agentMsg.appendChild(meta);
+            } else {
+              agentMsg.style.color = '#f87171';
+              agentMsg.textContent = `[FAIL-CLOSED] ${data.error || 'conductor unreachable'}${data.detail ? ' — ' + data.detail : ''}`;
+            }
+            chatHistory.appendChild(agentMsg);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+          })
+          .catch((err) => {
+            const agentMsg = document.createElement('div');
+            agentMsg.className = 'message agent';
+            agentMsg.style.color = '#f87171';
+            agentMsg.textContent = `[FAIL-CLOSED] conductor unreachable — ${err.message}. No reply fabricated.`;
+            chatHistory.appendChild(agentMsg);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+          });
+      }
     }
 
     sendBtn.addEventListener('click', sendMessage);
