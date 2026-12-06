@@ -37,3 +37,7 @@ id_ed25519
 *.safetensors
 *.onnx
 *.gguf
+!.env.example
+client_secret*.json
+*client_secret*.json
+*credentials*.json
